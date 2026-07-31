@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Availability Checker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>Video Checker</h1>
+            </div>
+            <p class="subtitle">Verificador de disponibilidad</p>
+        </header>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value" id="totalChecked">0</div>
+                <div class="stat-label">Videos verificados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value available" id="totalAvailable">0</div>
+                <div class="stat-label">Disponibles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value unavailable" id="totalUnavailable">0</div>
+                <div class="stat-label">No disponibles</div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3>Configuración</h3>
+
+            <div class="setting-item">
+                <label class="switch">
+                    <input type="checkbox" id="autoCheck" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="setting-info">
+                    <div class="setting-title">Verificación automática</div>
+                    <div class="setting-desc">Verificar videos al cargar la página</div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label class="switch">
+                    <input type="checkbox" id="showBadges" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="setting-info">
+                    <div class="setting-title">Mostrar badges</div>
+                    <div class="setting-desc">Mostrar indicadores visuales en la página</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <button id="checkCurrentPage" class="btn-primary">
+                <span>🔍</span>
+                Verificar página actual
+            </button>
+            <button id="clearCache" class="btn-secondary">
+                <span>🗑️</span>
+                Limpiar caché
+            </button>
+        </div>
+
+        <footer class="popup-footer">
+            <p>Versión 1.0.0</p>
+            <a href="#" id="helpLink">Ayuda</a>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

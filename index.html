@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verifica si tus videos embebidos están disponibles en el servidor">
+    <title>Video Availability Checker - Verificador de Videos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M15 12L28 20L15 28V12Z" fill="white"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Video Checker</h1>
+            </div>
+            <p class="subtitle">Verifica la disponibilidad de tus videos embebidos</p>
+        </header>
+
+        <div class="main-card">
+            <div class="input-section">
+                <label for="videoUrl" class="input-label">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 0C4.477 0 0 4.477 0 10C0 15.523 4.477 20 10 20C15.523 20 20 15.523 20 10C20 4.477 15.523 0 10 0ZM14.5 10.5L8.5 14C8.367 14.083 8.2 14 8.2 13.85V6.95C8.2 6.8 8.367 6.717 8.5 6.8L14.5 10.3C14.633 10.383 14.633 10.583 14.5 10.5Z" fill="currentColor"/>
+                    </svg>
+                    URL del Video
+                </label>
+                <input 
+                    type="text" 
+                    id="videoUrl" 
+                    class="url-input" 
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    autocomplete="off"
+                >
+                <button id="checkBtn" class="check-button">
+                    <span class="button-text">Verificar Video</span>
+                    <svg class="button-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 0L12.245 7.755L20 10L12.245 12.245L10 20L7.755 12.245L0 10L7.755 7.755L10 0Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="statusSection" class="status-section hidden">
+                <div class="status-header">
+                    <div id="statusIcon" class="status-icon"></div>
+                    <div class="status-info">
+                        <h3 id="statusTitle" class="status-title">Verificando...</h3>
+                        <p id="statusMessage" class="status-message">Por favor espera mientras verificamos el video</p>
+                    </div>
+                </div>
+                
+                <div id="videoDetails" class="video-details hidden">
+                    <div class="detail-item">
+                        <span class="detail-label">Plataforma:</span>
+                        <span id="platformName" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Estado:</span>
+                        <span id="videoStatus" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">URL:</span>
+                        <span id="videoUrlDisplay" class="detail-value url-display">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="previewSection" class="preview-section hidden">
+                <h3 class="preview-title">Vista Previa</h3>
+                <div id="videoPreview" class="video-preview"></div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon youtube">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h4>YouTube</h4>
+                <p>Verifica videos de YouTube</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon vimeo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.4C4.603 8.816 3.834 7.522 3.01 7.522c-.179 0-.806.378-1.881 1.132L0 7.197c1.185-1.044 2.351-2.084 3.501-3.128C5.08 2.701 6.266 1.984 7.055 1.91c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797l-.013.01z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h4>Vimeo</h4>
+                <p>Soporte para Vimeo</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon direct">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h4>URLs Directas</h4>
+                <p>Videos MP4, WebM y más</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon realtime">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h4>Tiempo Real</h4>
+                <p>Verificación instantánea</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Soporta múltiples plataformas de video • Verificación en tiempo real</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
