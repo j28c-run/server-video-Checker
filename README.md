@@ -6,13 +6,9 @@
 
 ## 📸 Capturas de Pantalla
 
-### Interfaz Principal
+### Interfaz
 
-![Interfaz Principal](screenshots/screenshot_main.png)
-
-### Resultado: Video Disponible
-
-![Video Disponible](screenshots/screenshot_result.png)
+![Interfaz Principal](image.png)
 
 ### Extensión de Chrome — Badges en página
 
@@ -158,16 +154,6 @@ open index.html
 ## 📄 Licencia
 
 MIT License — Libre para usar, modificar y distribuir.
-
----
-
-## 🤝 Contribuciones
-
-1. Fork el proyecto
-2. Crea una rama (`git checkout -b feature/nueva-plataforma`)
-3. Commit tus cambios (`git commit -m 'Add: soporte para NuevaPlataforma'`)
-4. Push a la rama (`git push origin feature/nueva-plataforma`)
-5. Abre un Pull Request
 
 ---
 
